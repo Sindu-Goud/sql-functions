@@ -1,0 +1,27 @@
+1.Create a SQL query that uses the SUM function to calculate the total salary of all employees in the company.
+CREATE TABLE Employees (
+    employee_id INT PRIMARY KEY,
+    employee_name VARCHAR(50),
+    salary DECIMAL(10,2),
+    department_id INT
+);
+CREATE TABLE Departments (
+    department_id INT PRIMARY KEY,
+    department_name VARCHAR(50)
+);
+
+SELECT SUM(salary) AS total_salary
+FROM Employees;
+2.Write a SQL query that applies the COUNT function to determine the number of employees in each department.
+SELECT
+    department_id,
+    COUNT(*) AS employee_count
+FROM Employees
+GROUP BY department_id;
+3.Use the AVG function in a SQL query to find the average salary of employees in a specific department,
+assuming the department name is 'Sales'.
+SELECT AVG(e.salary) AS average_salary
+FROM Employees e
+INNER JOIN Departments d
+ON e.department_id = d.department_id
+WHERE d.department_name = 'Sales';
